@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dyokto</title>
+<meta name="description" content="Dyokto makes authentication and authorization software. Says who?">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="dyokto">
+<meta property="og:description" content="Authentication and authorization software. Says who?">
+<meta property="og:image" content="https://dyokto.github.io/mark-light.png">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --paper: #F4F1EA;
+  --ink: #121214;
+  --ink-soft: #57534B;
+  --rule: #D8D2C4;
+  --stamp: #FF5B14;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Plex Mono", ui-monospace, Menlo, monospace;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); color: var(--ink); }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-color: var(--stamp); }
+:focus-visible { outline: 2px solid var(--stamp); outline-offset: 3px; }
+
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 var(--gutter); }
+
+/* masthead */
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+}
+.mast img { height: 2.25rem; width: auto; display: block; }
+.mast nav a { font-weight: 600; text-decoration: none; }
+.mast nav a:hover { text-decoration: underline; }
+
+/* the checkpoint */
+.checkpoint {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem);
+}
+
+.officer { margin: 0; }
+.officer img {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  aspect-ratio: 1;
+}
+.verdict {
+  margin-top: 1rem;
+  min-height: 3.2em;
+  max-width: 26rem;
+  font-size: 1.125rem;
+}
+.verdict code {
+  font-family: var(--mono);
+  font-size: 0.95em;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.1em 0.45em;
+  margin-right: 0.5em;
+}
+
+h1 {
+  font-size: clamp(4rem, 12vw, 9.5rem);
+  line-height: 0.88;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  margin: 0 0 1.75rem;
+}
+
+.lede { font-size: 1.3rem; line-height: 1.45; max-width: 34ch; margin: 0 0 2.25rem; }
+
+.try p { margin: 0 0 0.75rem; color: var(--ink-soft); }
+.requests { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.requests button {
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.45em 0.95em;
+  cursor: pointer;
+}
+.requests button:hover { background: var(--ink); color: var(--paper); }
+.requests button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.no-js .try { display: none; }
+
+/* sections */
+section.part { border-top: 1.5px solid var(--ink); padding-block: 2.5rem 3.5rem; }
+h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 1.5rem; }
+
+.projects { margin: 0; padding: 0; list-style: none; }
+.projects li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) 11rem;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.projects li:last-child { border-bottom: 0; }
+.projects .name { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.projects .what { margin: 0; max-width: 60ch; }
+.projects .meta { color: var(--ink-soft); font-size: 0.95rem; }
+.projects .meta span { display: block; }
+
+.refusals { margin: 0; padding: 0; list-style: none; max-width: 52rem; }
+.refusals li {
+  font-size: 1.35rem;
+  line-height: 1.35;
+  padding-block: 0.6rem;
+  padding-left: 1.6rem;
+  position: relative;
+}
+.refusals li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.85rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--stamp);
+}
+
+footer {
+  border-top: 1.5px solid var(--ink);
+  padding-block: 2rem 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+footer p { margin: 0; max-width: 40ch; }
+
+@media (max-width: 52rem) {
+  .checkpoint { grid-template-columns: 1fr; }
+  .officer img { max-width: 18rem; }
+  .projects li { grid-template-columns: 1fr; gap: 0.35rem; }
+  .projects .meta span { display: inline; margin-right: 1rem; }
+}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove("no-js");</script>
+
+<div class="wrap">
+  <header class="mast">
+    <a href="./" aria-label="dyokto home"><img src="lockup-light.png" alt="dyokto" width="320" height="96"></a>
+    <nav><a href="https://github.com/dyokto">GitHub</a></nav>
+  </header>
+
+  <main>
+    <div class="checkpoint">
+      <figure class="officer">
+        <img id="face" src="faces/says-who.png" alt="The officer, unconvinced." width="480" height="480">
+        <figcaption class="verdict" id="verdict" aria-live="polite">Waiting for a request.</figcaption>
+      </figure>
+
+      <div>
+        <h1>Says who?</h1>
+        <p class="lede">Dyokto makes authentication and authorization software: the part of a system that checks who you are and what you are allowed to do. One maintainer, three projects, none of them 1.0 yet.</p>
+
+        <div class="try">
+          <p>Send him a request.</p>
+          <ul class="requests">
+            <li><button type="button" data-face="who-are-you" data-code="401" data-line="Who are you?">No credentials</button></li>
+            <li><button type="button" data-face="expired" data-code="401" data-line="This expired an hour ago.">Expired token</button></li>
+            <li><button type="button" data-face="forged" data-code="401" data-line="That is not our signature.">Forged signature</button></li>
+            <li><button type="button" data-face="denied" data-code="403" data-line="You are real. You are not allowed.">Valid token, wrong scope</button></li>
+            <li><button type="button" data-face="allowed" data-code="200" data-line="Fine.">Valid token, right scope</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <section class="part" aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <ul class="projects">
+        <li>
+          <a class="name" href="https://github.com/dyokto/visado">visado</a>
+          <p class="what">Sits behind Envoy and checks every request at the door: the caller's workload credential, the chain of who delegated to whom, and a policy decision. Passes the verified answer downstream as an OAuth transaction token.</p>
+          <div class="meta"><span>Rust</span><span>v0.4, pre-alpha</span></div>
+        </li>
+        <li>
+          <a class="name" href="https://github.com/dyokto/omega">omega</a>
+          <p class="what">Workload identity and authorization decisions in one binary: SPIFFE certificates for every service, an OpenID AuthZEN policy decision point, and an audit log that shows if anyone edits it.</p>
+          <div class="meta"><span>Go</span><span>v0.15, pre-1.0</span></div>
+        </li>
+        <li>
+          <a class="name" href="https://github.com/dyokto/zopa">zopa</a>
+          <p class="what">A policy engine small enough to live inside the proxy: about 75 KB of WebAssembly, Rego-shaped rules, and memory that is reset after every request.</p>
+          <div class="meta"><span>Zig</span><span>v0.8, alpha</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="rules">
+      <h2 id="rules">House rules</h2>
+      <ul class="refusals">
+        <li>No project needs a second process to run.</li>
+        <li>No wire format without the RFC or draft it comes from.</li>
+        <li>No number in a README that a benchmark in the repository did not produce.</li>
+        <li>No tracking on this page, or anywhere else we run.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Everything here is Apache-2.0. Security problems go to the repository's Security tab, privately, not to an issue.</p>
+    <p>Run by <a href="https://github.com/kanywst">kt</a>. Customers so far: none. The officer does not mind.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const face = document.getElementById("face");
+  const verdict = document.getElementById("verdict");
+  const buttons = document.querySelectorAll(".requests button");
+  for (const b of buttons) {
+    const img = new Image();
+    img.src = `faces/${b.dataset.face}.png`;
+    b.addEventListener("click", () => {
+      for (const other of buttons) other.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-pressed", "true");
+      face.src = `faces/${b.dataset.face}.png`;
+      face.alt = `The officer: ${b.dataset.line}`;
+      verdict.innerHTML = "";
+      const code = document.createElement("code");
+      code.textContent = b.dataset.code;
+      verdict.append(code, b.dataset.line);
+    });
+    b.setAttribute("aria-pressed", "false");
+  }
+})();
+</script>
+</body>
+</html>
