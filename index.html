@@ -139,7 +139,10 @@ h3:first-of-type { margin-top: 0; }
   border-bottom: 1px solid var(--rule);
 }
 .projects li:last-child { border-bottom: 0; }
-.projects .name { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.name-cell { display: flex; align-items: flex-start; gap: 0.75rem; min-width: 0; }
+.logo { flex: none; width: 2.5rem; height: 2.5rem; object-fit: contain; }
+span.logo { border: 1.5px dashed var(--rule); border-radius: 50%; }
+.projects .name { overflow-wrap: anywhere; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .projects .what { margin: 0; max-width: 60ch; }
 .projects .meta { color: var(--ink-soft); font-size: 0.95rem; }
 .projects .meta span { display: block; }
@@ -221,17 +224,17 @@ footer p { margin: 0; max-width: 40ch; }
       <p class="group-note">Checks that run where traffic arrives.</p>
       <ul class="projects">
         <li>
-          <a class="name" href="https://github.com/dyokto/visado">visado</a>
+          <div class="name-cell"><img class="logo" src="logos/visado.svg" alt="" width="40" height="40"><a class="name" href="https://github.com/dyokto/visado">visado</a></div>
           <p class="what">Sits behind Envoy and checks every request: the caller's workload credential, the chain of who delegated to whom, and a policy decision. Passes the verified answer downstream as an OAuth transaction token.</p>
           <div class="meta"><span>Rust</span><span>v0.4, pre-alpha</span></div>
         </li>
         <li>
-          <a class="name" href="https://github.com/dyokto/zopa">zopa</a>
+          <div class="name-cell"><span class="logo" aria-hidden="true"></span><a class="name" href="https://github.com/dyokto/zopa">zopa</a></div>
           <p class="what">A policy engine small enough to live inside the proxy: about 75 KB of WebAssembly, Rego-shaped rules, and memory that is reset after every request.</p>
           <div class="meta"><span>Zig</span><span>v0.8, alpha</span></div>
         </li>
         <li>
-          <a class="name" href="https://github.com/dyokto/opa-authzen-plugin">opa-authzen-plugin</a>
+          <div class="name-cell"><span class="logo" aria-hidden="true"></span><a class="name" href="https://github.com/dyokto/opa-authzen-plugin">opa-authzen-plugin</a></div>
           <p class="what">Open Policy Agent that answers the OpenID AuthZEN Authorization API, so any AuthZEN client can ask it for a decision.</p>
           <div class="meta"><span>Go</span><span>v0.12</span></div>
         </li>
@@ -240,12 +243,12 @@ footer p { margin: 0; max-width: 40ch; }
       <p class="group-note">Who a workload is, and whether it may.</p>
       <ul class="projects">
         <li>
-          <a class="name" href="https://github.com/dyokto/omega">omega</a>
+          <div class="name-cell"><span class="logo" aria-hidden="true"></span><a class="name" href="https://github.com/dyokto/omega">omega</a></div>
           <p class="what">Workload identity and authorization decisions in one binary: SPIFFE certificates for every service, an AuthZEN policy decision point, and an audit log that shows if anyone edits it.</p>
           <div class="meta"><span>Go</span><span>v0.15, pre-1.0</span></div>
         </li>
         <li>
-          <a class="name" href="https://github.com/dyokto/wimsey">wimsey</a>
+          <div class="name-cell"><span class="logo" aria-hidden="true"></span><a class="name" href="https://github.com/dyokto/wimsey">wimsey</a></div>
           <p class="what">A reference implementation of the IETF WIMSE drafts: workload identity tokens, proof tokens and HTTP signatures, kept in step with each draft revision.</p>
           <div class="meta"><span>Rust</span><span>v0.10</span></div>
         </li>
@@ -254,12 +257,12 @@ footer p { margin: 0; max-width: 40ch; }
       <p class="group-note">When software acts on someone's behalf.</p>
       <ul class="projects">
         <li>
-          <a class="name" href="https://github.com/dyokto/mcp-opa-authz">mcp-opa-authz</a>
+          <div class="name-cell"><span class="logo" aria-hidden="true"></span><a class="name" href="https://github.com/dyokto/mcp-opa-authz">mcp-opa-authz</a></div>
           <p class="what">An MCP server that gives an AI agent real authorization answers, from Rego evaluated in-process or from any AuthZEN policy decision point.</p>
           <div class="meta"><span>Go</span><span>v0.7</span></div>
         </li>
         <li>
-          <a class="name" href="https://github.com/dyokto/whosent">whosent</a>
+          <div class="name-cell"><span class="logo" aria-hidden="true"></span><a class="name" href="https://github.com/dyokto/whosent">whosent</a></div>
           <p class="what">Reads a delegation chain (token exchange, Biscuit, UCAN, macaroons) and shows the person at the root and where authority narrows or breaks.</p>
           <div class="meta"><span>Go</span><span>v0.6</span></div>
         </li>
@@ -268,12 +271,12 @@ footer p { margin: 0; max-width: 40ch; }
       <p class="group-note">Checking the paperwork before anyone relies on it.</p>
       <ul class="projects">
         <li>
-          <a class="name" href="https://github.com/dyokto/y509">y509</a>
+          <div class="name-cell"><span class="logo" aria-hidden="true"></span><a class="name" href="https://github.com/dyokto/y509">y509</a></div>
           <p class="what">Shows an X.509 certificate chain, whether it verifies, and whether the server sent it correctly, including the missing intermediates browsers forgive.</p>
           <div class="meta"><span>Go</span><span>v1.17</span></div>
         </li>
         <li>
-          <a class="name" href="https://github.com/dyokto/spiffe-compliance-checker">spiffe-compliance-checker</a>
+          <div class="name-cell"><img class="logo" src="logos/spiffe-compliance-checker.png" alt="" width="40" height="40"><a class="name" href="https://github.com/dyokto/spiffe-compliance-checker">spiffe-compliance-checker</a></div>
           <p class="what">Checks SPIFFE IDs, SVIDs and trust bundles against every MUST in the specification, one clause at a time.</p>
           <div class="meta"><span>Go</span><span>v0.8</span></div>
         </li>
