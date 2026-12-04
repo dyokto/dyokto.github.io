@@ -203,7 +203,7 @@ footer p { margin: 0; max-width: 40ch; }
 
       <div>
         <h1>Says who?</h1>
-        <p class="lede">Dyokto makes authentication and authorization software: the part of a system that checks who you are and what you are allowed to do. One maintainer, ten projects, most of them still before 1.0.</p>
+        <p class="lede">Dyokto makes authentication and authorization software: the part of a system that checks who you are and what you are allowed to do. One maintainer, thirteen projects, most of them still before 1.0.</p>
 
         <div class="try">
           <p>Send him a request.</p>
@@ -226,7 +226,7 @@ footer p { margin: 0; max-width: 40ch; }
         <li>
           <div class="name-cell"><img class="logo" src="logos/visado.png" alt="" width="40" height="40"><a class="name" href="https://github.com/dyokto/visado">visado</a></div>
           <p class="what">Sits behind Envoy and checks every request: the caller's workload credential, the chain of who delegated to whom, and a policy decision. Passes the verified answer downstream as an OAuth transaction token.</p>
-          <div class="meta"><span>Rust</span><span>v0.4, pre-alpha</span></div>
+          <div class="meta"><span>Rust</span><span>v0.5, pre-alpha</span></div>
         </li>
         <li>
           <div class="name-cell"><img class="logo" src="logos/zopa.png" alt="" width="40" height="40"><a class="name" href="https://github.com/dyokto/zopa">zopa</a></div>
@@ -237,6 +237,11 @@ footer p { margin: 0; max-width: 40ch; }
           <div class="name-cell"><img class="logo" src="logos/opa-authzen-plugin.png" alt="" width="40" height="40"><a class="name" href="https://github.com/dyokto/opa-authzen-plugin">opa-authzen-plugin</a></div>
           <p class="what">Open Policy Agent that answers the OpenID AuthZEN Authorization API, so any AuthZEN client can ask it for a decision.</p>
           <div class="meta"><span>Go</span><span>v0.12</span></div>
+        </li>
+        <li>
+          <div class="name-cell"><img class="logo" src="logos/portero.png" alt="" width="40" height="40"><a class="name" href="https://github.com/dyokto/portero">portero</a></div>
+          <p class="what">Lets Envoy, Traefik, nginx or Caddy ask any AuthZEN decision point whether a request may pass, turns the answer into a status the proxy understands, and caches it.</p>
+          <div class="meta"><span>Rust</span><span>v0.1</span></div>
         </li>
       </ul>
       <h3>Identity and decisions</h3>
@@ -266,6 +271,11 @@ footer p { margin: 0; max-width: 40ch; }
           <p class="what">Reads a delegation chain (token exchange, Biscuit, UCAN, macaroons) and shows the person at the root and where authority narrows or breaks.</p>
           <div class="meta"><span>Go</span><span>v0.6</span></div>
         </li>
+        <li>
+          <div class="name-cell"><img class="logo" src="logos/laissez.png" alt="" width="40" height="40"><a class="name" href="https://github.com/dyokto/laissez">laissez</a></div>
+          <p class="what">Gives an AI agent a short-lived GitHub or AWS credential scoped to its policy, based on its SPIFFE identity, so the agent never holds a long-lived secret.</p>
+          <div class="meta"><span>Go</span><span>v0.1</span></div>
+        </li>
       </ul>
       <h3>Inspection</h3>
       <p class="group-note">Checking the paperwork before anyone relies on it.</p>
@@ -273,7 +283,7 @@ footer p { margin: 0; max-width: 40ch; }
         <li>
           <div class="name-cell"><img class="logo" src="logos/y509.png" alt="" width="40" height="40"><a class="name" href="https://github.com/dyokto/y509">y509</a></div>
           <p class="what">Shows an X.509 certificate chain, whether it verifies, and whether the server sent it correctly, including the missing intermediates browsers forgive.</p>
-          <div class="meta"><span>Go</span><span>v1.17</span></div>
+          <div class="meta"><span>Go</span><span>v1.19</span></div>
         </li>
         <li>
           <div class="name-cell"><img class="logo" src="logos/spiffe-compliance-checker.png" alt="" width="40" height="40"><a class="name" href="https://github.com/dyokto/spiffe-compliance-checker">spiffe-compliance-checker</a></div>
@@ -283,6 +293,11 @@ footer p { margin: 0; max-width: 40ch; }
         <li>
           <div class="name-cell"><img class="logo" src="logos/mustbreak.png" alt="" width="40" height="40"><a class="name" href="https://github.com/dyokto/mustbreak">mustbreak</a></div>
           <p class="what">Sends an OAuth server, MCP server or client, or AuthZEN decision point the requests its spec forbids, and checks that each one is refused the way the spec says.</p>
+          <div class="meta"><span>Go</span><span>v0.1</span></div>
+        </li>
+        <li>
+          <div class="name-cell"><img class="logo" src="logos/saysno.png" alt="" width="40" height="40"><a class="name" href="https://github.com/dyokto/saysno">saysno</a></div>
+          <p class="what">Explains why AWS or Microsoft Entra refused a federated OIDC token: every trust check, PASS or FAIL, and what to change.</p>
           <div class="meta"><span>Go</span><span>v0.1</span></div>
         </li>
       </ul>
